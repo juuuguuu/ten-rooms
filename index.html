@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>열 개의 방 · 정리 퍼즐</title>
+<meta name="claude:search" content="가로로 넓은 방 열 개를 치우는 정리 퍼즐 게임. 위쪽 상자와 같은 종류의 물건을 눌러 담고, 다른 물건은 보관함 다섯 칸에 잠시 둔다. 따뜻한 그림책 느낌의 침실, 바다, 레이싱, 벚꽃 방 등이 나온다. A tidy-up sorting puzzle game with ten cozy rooms.">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="열 개의 방"><meta name="theme-color" content="#463040">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#463040;display:grid;place-items:center;height:100dvh;overflow:hidden;user-select:none;font-family:"Malgun Gothic",sans-serif;color:#58352b}
+main{width:min(100vw,222.22222dvh);height:min(100dvh,56.25vw);position:relative;container-type:size;overflow:hidden;background:#fff2ce;touch-action:none}
+svg{display:block;width:100%;height:100%}#room{position:absolute;inset:0}button{cursor:pointer;font:inherit;color:inherit;font-weight:900;border:0;background:none;padding:0;touch-action:manipulation}
+header{position:absolute;inset:0 0 auto;height:14%;background:radial-gradient(#fffa 8%,transparent 9%) 0 0/2.844cqh 2.844cqh,#a6dcf2;border-bottom:0.533cqh solid #649fb8;display:flex;align-items:center;justify-content:space-evenly;box-shadow:0 0.711cqh #64342322}
+#heading{font-size:2.933cqh;letter-spacing:-.09em;text-shadow:0 .14em #fff}small{font-size:1.813cqh;letter-spacing:0;display:block;margin-top:.3em}
+#orders,#slots,nav{display:flex;gap:1.244cqh}#orders>div{width:24.889cqh;background:#fff6d8;border:0.391cqh solid #6b402e;border-radius:1.778cqh;box-shadow:inset 0 -0.622cqh #efd199,0 0.427cqh #45698966;display:grid;grid-template-columns:49% 51%;align-items:center;height:11.200cqh;font-size:2.453cqh;text-align:center}
+strong{display:block;color:white;background:#e85e53;border-radius:0.978cqh;margin:0.533cqh 0.889cqh 0 0;font-size:2.169cqh;padding:0.231cqh}
+#slots{background:#9a6956;border:0.373cqh solid #674034;padding:0.622cqh;border-radius:1.778cqh;gap:0.498cqh;box-shadow:0 0.391cqh #64342344}
+#slots div{background:#fffbdf;box-shadow:inset 0 0.498cqh #edd5af;width:8.818cqh;height:8.818cqh;border-radius:0.924cqh}
+#slots.warn div:last-child{background:#ffafa5}
+dialog button{border:0.356cqh solid #684132;border-radius:1.778cqh;background:#fff6da;box-shadow:0 0.480cqh #915844;padding:0.800cqh 1.511cqh;font-size:1.884cqh}nav b{display:block;font-size:3.822cqh;line-height:1.2;color:#357992}
+button:active{transform:translateY(0.302cqh)}.thing{position:absolute;filter:drop-shadow(0.178cqh 0.516cqh 0.124cqh #49222455)}.thing svg{transition:transform .13s}@media(hover:hover){.thing:hover svg{transform:translateY(-3%) scale(1.035)}}.glow{filter:drop-shadow(0 0 0.498cqh white) drop-shadow(0 0 1.067cqh #fff100);outline:0.409cqh dashed white;border-radius:45%}
+#msg{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);font-weight:bold;background:#563425ed;color:white;font-size:2.187cqh;padding:0.978cqh 2.489cqh;border-radius:5.333cqh;pointer-events:none}#msg:empty{display:none}
+dialog{border:0.533cqh solid #674034;background:#fffae7;color:inherit;border-radius:3.556cqh;text-align:center;font-size:2.400cqh;width:58.667cqh;padding:3.556cqh}dialog::backdrop{background:#31213588}dialog button{margin:1.067cqh;font-size:2.489cqh;background:#ffcc62}h2{margin:0}
+#status{font-size:1.849cqh;font-weight:900;margin-bottom:0.320cqh;text-align:center}#slots div{height:7.733cqh}
+.thing,.thing svg{pointer-events:none}.thing svg :is(path,rect,ellipse){pointer-events:visiblePainted}
+#heading small::after{content:" ▾"}#msg{bottom:0;font-size:1.956cqh;padding:0.604cqh 2.311cqh}
+.thing{filter:drop-shadow(0.302cqh 0.462cqh 0.196cqh #48211c66)}.glow{filter:drop-shadow(0 0 0.356cqh white) drop-shadow(0 0 1.156cqh #ffe900)}
+#viewport{position:absolute;inset:14% 0 0;overflow:hidden;cursor:grab}#viewport:active{cursor:grabbing}#world{position:relative;overflow:hidden}#room{inset:0;height:100%;background-size:100% 100%;background-repeat:no-repeat}
+#heading{min-width:23.111cqh;font-size:3.111cqh}nav{position:absolute;right:1.156cqh;top:57%;transform:translateY(-50%);flex-direction:column;gap:1.778cqh;pointer-events:none}
+nav button{pointer-events:auto;border-radius:50%;width:clamp(44px,10.044cqh,84px);aspect-ratio:1;border:2px solid #fff9e8;box-shadow:0 0 0 1px #593925aa,inset 0 0 0 1px #593925aa;display:grid;grid-template-columns:100%;justify-items:center;align-content:center;color:#40271c;font-size:clamp(10px,1.991cqh,17px);line-height:1.2;-webkit-text-stroke:.24em #fff8e9;paint-order:stroke fill}
+nav button svg{width:56%;height:auto;stroke:#185874;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(1px 0 white) drop-shadow(-1px 0 white) drop-shadow(0 1px white) drop-shadow(0 -1px white)}
+nav button:active svg{stroke:#ac381b}
+#zoom .out,#zoom.full .in{display:none}#zoom.full .out{display:block}
+#orders>div svg{max-height:10.133cqh}
+#orders>div{padding:0 0.533cqh}
+#status{font-size:2.027cqh}
+dialog:has(button:nth-child(10)){width:85.333cqh;padding:2.489cqh}
+dialog:has(button:nth-child(10)) div{display:grid;grid-template-columns:1fr 1fr;gap:1.244cqh}
+dialog:has(button:nth-child(10)) button{margin:0;padding:0.853cqh}
+dialog:has(button:nth-child(10)) button:last-child{grid-column:1/-1;background:#f6e6c2}
+#orders .long{font-size:2.062cqh}#orders>div.complete{display:flex;justify-content:center;color:#287354;background:#e5ffd9}
+#orders>div span{white-space:nowrap}
+body{height:100svh;height:100dvh;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+main{max-width:100%;max-height:100%;min-width:0;min-height:0}
+body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#viewport{touch-action:none;overflow-anchor:none}
+#world{flex:none}
+#msg{font-size:max(12px,1.956cqh);width:max-content;max-width:95%;text-align:center}
+@media(max-width:960px){
+dialog,dialog:has(button:nth-child(10)){width:min(94vw,460px);font-size:14px;padding:12px;max-height:94dvh;touch-action:pan-y}
+dialog button{font-size:14px;min-height:40px;padding:6px 12px}
+#heading small,#status{font-size:max(10px,2.027cqh)}
+}
+
+@media(max-height:300px) and (orientation:landscape){nav button{width:17dvh;font-size:3.6dvh}}
+#viewport{display:flex}
+#viewport:after{content:"";flex:none;width:var(--pan-end,0px)}
+#fullscreen{width:12.444cqh;height:12.444cqh;display:grid;justify-items:center;align-content:center;gap:0.267cqh;font-size:max(10px,1.956cqh);color:#174f66;border-radius:50%}
+#fullscreen svg{width:6.400cqh;height:6.400cqh;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#fullscreen[aria-pressed=false] .exit,#fullscreen[aria-pressed=true] .enter{display:none}
+#stage{position:absolute;inset:0 var(--flank);overflow:hidden}
+.wing{position:absolute;top:0;width:calc(var(--core)/8 + .5px);height:100%;overflow:hidden;pointer-events:none}
+.left{right:calc(100% - var(--flank) - .5px);transform:scaleX(-1)}
+.right{left:calc(100% - var(--flank) - .5px)}
+.wing svg{position:absolute;inset:0}
+header{background:linear-gradient(#fff5da,#ffe4b1);border-bottom:.55cqh solid #824930;box-shadow:inset 0 -.65cqh #eab371,inset 0 .5cqh #fffbed,0 .55cqh 1cqh #54251a55;padding:0 max(1cqh,env(safe-area-inset-right)) 0 max(1cqh,env(safe-area-inset-left));color:#573221}
+#heading{min-width:26cqh;font-size:3.45cqh;line-height:1.12}
+#heading small{font-size:max(10px,2.1cqh);color:#854930;font-weight:800;margin:.5cqh 0}
+#meter{display:block;margin:auto;width:85%;height:1.15cqh;background:#d6a77b;border-radius:4cqh;box-shadow:0 .25cqh #fff8db,inset 0 .32cqh #753f2844;overflow:hidden}
+#meter:before{content:"";display:block;width:var(--done);height:100%;background:#298976;transition:width .22s}
+#orders{gap:1.45cqh}
+#orders>div{width:27cqh;height:10.8cqh;background:linear-gradient(#fffff6,#fff5d4);border:.42cqh solid #91512f;box-shadow:inset 0 -.52cqh #f4ce91,0 .52cqh #b26c40;border-radius:2.3cqh;font-size:max(11px,2.55cqh);padding:0 1cqh 0 .4cqh}
+#orders>div svg{max-height:9.5cqh;filter:drop-shadow(0 .4cqh .18cqh #66362244)}
+#orders strong{font-size:max(10px,2.38cqh);background:linear-gradient(#399582,#21786c);box-shadow:inset 0 -.35cqh #175848;border-radius:5cqh;margin:.5cqh 0 0;padding:.18cqh 0 .4cqh}
+#status{color:#74432d;font-size:max(10px,2.14cqh);margin:0 0 .28cqh}
+#slots{border-radius:1.75cqh;background:#a96942;border:.37cqh solid #75442b;gap:.75cqh;padding:.5cqh;box-shadow:0 .38cqh #fff9de}
+#slots div{height:7.2cqh;width:9cqh;border-radius:1.1cqh;background:#fff5d8;box-shadow:inset 0 .68cqh .35cqh #b2784b59}
+#slots.warn div:last-child{background:#ff9981}
+#fullscreen{color:#286e65;font-size:max(10px,2.08cqh)}
+#fullscreen svg{width:6cqh;height:6cqh;filter:drop-shadow(0 .45cqh white)}
+nav{right:max(env(safe-area-inset-right),1.3cqh,calc(var(--edge)/2 - 6.3cqh));gap:3cqh}
+nav button{width:clamp(44px,12.6cqh,100px);height:clamp(48px,14cqh,112px);aspect-ratio:auto;border:0;box-shadow:none;font-size:clamp(11px,2.65cqh,20px);color:#4d2b21;-webkit-text-stroke:.29em #fff8e5;filter:drop-shadow(0 .4cqh .25cqh #44201280);transition:transform .13s}
+nav button svg,nav button:active svg{width:100%;height:min(11.5cqh,90px);margin-bottom:.55cqh;stroke:#542e23;stroke-width:2;filter:none}
+nav button:active{transform:scale(.89)}
+#msg{bottom:1.5%;background:#482c23eb;border:1px solid #ffe3ac;padding:1cqh 3cqh;border-radius:5cqh}
+dialog{border-radius:4cqh;box-shadow:inset 0 0 0 .7cqh #ffd49a,0 2cqh 4cqh #28100744}
+dialog button{border-radius:2cqh;background:linear-gradient(#ffe18e,#ffbd5c)}
+@media(max-height:260px) and (orientation:landscape){nav{gap:0}nav button{height:20dvh}}
+nav button svg,nav button:active svg,#fullscreen svg{stroke:none;stroke-width:0;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .45cqh .35cqh #3d162775);height:min(13.5cqh,104px);width:100%;margin:0}
+nav button{height:min(17cqh,132px);width:min(14cqh,112px);color:#fffdf6;-webkit-text-stroke:.31em #45213a;font-size:clamp(11px,2.7cqh,20px);letter-spacing:-.04em}
+nav{gap:1.9cqh;right:max(env(safe-area-inset-right),1.2cqh,calc(var(--edge)/2 - 7cqh))}
+#fullscreen svg{height:9.2cqh;width:9.2cqh}
+#fullscreen{gap:0}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);container-type:size}
+main{width:min(100cqw,222.222cqh);height:min(100cqh,56.25cqw)}
+/* 휴대폰을 세로로 들어도 방은 항상 가로로 보여 준다. */
+@media(orientation:portrait) and (pointer:coarse){
+main{width:min(100cqh,222.222cqw);height:min(100cqw,56.25cqh);max-width:none;max-height:none;transform:rotate(90deg)}
+dialog,dialog:has(button:nth-child(10)){position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg);width:min(88dvh,460px);max-width:90dvh;max-height:94vw}
+}
+@media(max-height:420px),(orientation:portrait) and (pointer:coarse) and (max-width:420px){
+dialog:has(button:nth-child(10)){padding:8px 12px}
+dialog:has(button:nth-child(10)) p{margin:4px 0 6px}
+dialog:has(button:nth-child(10)) div{gap:5px}
+}
+</style><main><div id="viewport"><div id="world"><div class="wing left" aria-hidden="true"></div><div class="wing right" aria-hidden="true"></div><div id="stage"><div id="room"></div><div id="objects"></div></div></div></div>
+<header><button id="heading" aria-label="레벨 선택"><span id="name"></span><small id="progress"></small><i id="meter"></i></button><div id="orders"></div><section><div id="status"></div><div id="slots" aria-label="임시 보관함"></div></section><button id="fullscreen" aria-pressed="false"><svg></svg><span>전체화면</span></button></header><nav aria-label="정리 도구"><button id="zoom"><svg></svg><span>확대</span></button><button id="hint"><svg></svg>힌트</button><button id="undo"><svg></svg>한 수 전</button><button id="reset"><svg></svg>재시작</button></nav>
+<div id="msg" role="status"></div><dialog><h2></h2><p></p><div></div></dialog></main><script src="silhouettes.js"></script><script src="studio.js"></script></html>
+

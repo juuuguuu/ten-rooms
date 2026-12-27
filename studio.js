@@ -660,6 +660,8 @@ return free.sort((a,b)=>score(b)-score(a))[0]??-1
 }
 $('hint').onclick=()=>{if(busy)return;let a=suggest();if(a<0){say('한 수 되돌려 보세요');return}mark(a);say(state.orders.includes(items[a].k)?'빛나는 물건을 눌러 보세요':'표시한 물건을 잠시 보관해 보세요')}
 $('undo').onclick=undo
+// 하던 방은 자동 저장되므로 묻지 않고 바로 넘어간다. 마지막 방 다음은 첫 방이다.
+$('next').onclick=()=>{if(!busy)start(level%rooms.length+1)}
 $('reset').onclick=()=>{if(!busy)open('다시 시작할까요?','현재 레벨의 물건을 처음 위치로 돌려놓아요.',[['계속하기',()=>{}],['다시 시작',()=>start(level,false)]])}
 $('heading').onclick=()=>{if(!busy)open('레벨 선택','정리 중인 방은 이어서 플레이할 수 있어요.',[...rooms.map(([name],i)=>[(saved.cleared.includes(i+1)?'✓ ':'')+(i+1)+'  '+name,()=>start(i+1)]),['닫기',()=>{}]])}
 modal.oncancel=ev=>{if(state.stored.length===5||state.done.length===items.length)ev.preventDefault()}
@@ -745,5 +747,5 @@ toolMedal('fullscreen','adfff5 31d9cf 009ab9 154f78',`
  <g stroke="#fffde8" stroke-width="12" fill="none">
  <path class="enter" d="M30 46V28H48M72 28H90V46M30 69V87H48M72 87H90V69"/>
  <path class="exit" d="M30 46H48V28M72 28V46H90M30 69H48V87M72 87V69H90"/></g>`)
-
-
+toolMedal('next','fff6ae ffcb3d f0791f 8c3b14',`
+ <puff d="M24 47H54V31Q54 22 62 28L95 53Q100 57 95 61L62 86Q54 92 54 83V68H24Q18 68 18 62V53Q18 47 24 47Z"/>`)

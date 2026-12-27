@@ -695,6 +695,14 @@ $('hint').onclick=()=>{if(busy)return;let a=suggest();if(a<0){say('한 수 되�
 $('undo').onclick=undo
 // 하던 방은 자동 저장되므로 묻지 않고 바로 넘어간다. 마지막 방 다음은 첫 방이다.
 $('next').onclick=()=>{if(!busy)start(level%rooms.length+1)}
+// 전체 비우기는 물건을 잠시 숨기기만 한다. 진행은 그대로이고, 방을 넘겨도 빈 방으로 남는다.
+function bare(on){
+$('objects').style.visibility=on?'hidden':''
+$('clear').setAttribute('aria-pressed',String(on))
+$('clear').querySelector('span').textContent=on?'물건 보기':'전체 비우기'
+}
+$('clear').onclick=()=>{if(!busy)bare($('clear').getAttribute('aria-pressed')!=='true')}
+for(const id of ['hint','undo','reset'])$(id).addEventListener('click',()=>bare(false),true)
 $('reset').onclick=()=>{if(!busy)open('다시 시작할까요?','현재 레벨의 물건을 처음 위치로 돌려놓아요.',[['계속하기',()=>{}],['다시 시작',()=>start(level,false)]])}
 $('heading').onclick=()=>{if(!busy)open('레벨 선택','정리 중인 방은 이어서 플레이할 수 있어요.',[...rooms.map(([name],i)=>[(saved.cleared.includes(i+1)?'✓ ':'')+(i+1)+'  '+name,()=>start(i+1)]),['닫기',()=>{}]])}
 modal.oncancel=ev=>{if(state.stored.length===5||state.done.length===items.length)ev.preventDefault()}
@@ -780,5 +788,11 @@ toolMedal('fullscreen','adfff5 31d9cf 009ab9 154f78',`
  <g stroke="#fffde8" stroke-width="12" fill="none">
  <path class="enter" d="M30 46V28H48M72 28H90V46M30 69V87H48M72 87H90V69"/>
  <path class="exit" d="M30 46H48V28M72 28V46H90M30 69H48V87M72 87V69H90"/></g>`)
+toolMedal('clear','f3d9ff c58bff 7f45d8 45207f',`
+ <path d="M84 24L62 56" stroke="#5a2a16" stroke-width="15"/>
+ <path d="M84 24L62 56" stroke="@sun" stroke-width="8"/>
+ <puff d="M50 46L74 63Q72 82 58 95Q38 94 22 80Q40 70 50 46Z"/>
+ <path d="M46 66L36 80M56 72L48 88M66 76L60 90" stroke="#c58bff" stroke-width="4"/>
+ <path d="M92 60Q93 70 102 71Q93 72 92 82Q91 72 82 71Q91 70 92 60" fill="#fffdd6"/>`)
 toolMedal('next','fff6ae ffcb3d f0791f 8c3b14',`
  <puff d="M24 47H54V31Q54 22 62 28L95 53Q100 57 95 61L62 86Q54 92 54 83V68H24Q18 68 18 62V53Q18 47 24 47Z"/>`)

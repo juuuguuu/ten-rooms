@@ -51,8 +51,8 @@ dialog button{font-size:14px;min-height:40px;padding:6px 12px}
 @media(max-height:300px) and (orientation:landscape){nav button{width:17dvh;font-size:3.6dvh}}
 #viewport{display:flex}
 #viewport:after{content:"";flex:none;width:var(--pan-end,0px)}
-:is(#fullscreen,#next){width:12.444cqh;height:12.444cqh;display:grid;justify-items:center;align-content:center;gap:0.267cqh;font-size:max(10px,1.956cqh);color:#174f66;border-radius:50%}
-:is(#fullscreen,#next) svg{width:6.400cqh;height:6.400cqh;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+:is(#fullscreen,#next,#clear){width:12.444cqh;height:12.444cqh;display:grid;justify-items:center;align-content:center;gap:0.267cqh;font-size:max(10px,1.956cqh);color:#174f66;border-radius:50%}
+:is(#fullscreen,#next,#clear) svg{width:6.400cqh;height:6.400cqh;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #fullscreen[aria-pressed=false] .exit,#fullscreen[aria-pressed=true] .enter{display:none}
 #stage{position:absolute;inset:0 var(--flank);overflow:hidden}
 .wing{position:absolute;top:0;width:calc(var(--core)/8 + .5px);height:100%;overflow:hidden;pointer-events:none}
@@ -72,8 +72,8 @@ header{background:linear-gradient(#fff5da,#ffe4b1);border-bottom:.55cqh solid #8
 #slots{border-radius:1.75cqh;background:#a96942;border:.37cqh solid #75442b;gap:.75cqh;padding:.5cqh;box-shadow:0 .38cqh #fff9de}
 #slots div{height:7.2cqh;width:9cqh;border-radius:1.1cqh;background:#fff5d8;box-shadow:inset 0 .68cqh .35cqh #b2784b59}
 #slots.warn div:last-child{background:#ff9981}
-:is(#fullscreen,#next){color:#286e65;font-size:max(10px,2.08cqh)}
-:is(#fullscreen,#next) svg{width:6cqh;height:6cqh;filter:drop-shadow(0 .45cqh white)}
+:is(#fullscreen,#next,#clear){color:#286e65;font-size:max(10px,2.08cqh)}
+:is(#fullscreen,#next,#clear) svg{width:6cqh;height:6cqh;filter:drop-shadow(0 .45cqh white)}
 nav{right:max(env(safe-area-inset-right),1.3cqh,calc(var(--edge)/2 - 6.3cqh));gap:3cqh}
 nav button{width:clamp(44px,12.6cqh,100px);height:clamp(48px,14cqh,112px);aspect-ratio:auto;border:0;box-shadow:none;font-size:clamp(11px,2.65cqh,20px);color:#4d2b21;-webkit-text-stroke:.29em #fff8e5;filter:drop-shadow(0 .4cqh .25cqh #44201280);transition:transform .13s}
 nav button svg,nav button:active svg{width:100%;height:min(11.5cqh,90px);margin-bottom:.55cqh;stroke:#542e23;stroke-width:2;filter:none}
@@ -82,11 +82,11 @@ nav button:active{transform:scale(.89)}
 dialog{border-radius:4cqh;box-shadow:inset 0 0 0 .7cqh #ffd49a,0 2cqh 4cqh #28100744}
 dialog button{border-radius:2cqh;background:linear-gradient(#ffe18e,#ffbd5c)}
 @media(max-height:260px) and (orientation:landscape){nav{gap:0}nav button{height:20dvh}}
-nav button svg,nav button:active svg,:is(#fullscreen,#next) svg{stroke:none;stroke-width:0;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .45cqh .35cqh #3d162775);height:min(13.5cqh,104px);width:100%;margin:0}
+nav button svg,nav button:active svg,:is(#fullscreen,#next,#clear) svg{stroke:none;stroke-width:0;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .45cqh .35cqh #3d162775);height:min(13.5cqh,104px);width:100%;margin:0}
 nav button{height:min(17cqh,132px);width:min(14cqh,112px);color:#fffdf6;-webkit-text-stroke:.31em #45213a;font-size:clamp(11px,2.7cqh,20px);letter-spacing:-.04em}
 nav{gap:1.9cqh;right:max(env(safe-area-inset-right),1.2cqh,calc(var(--edge)/2 - 7cqh))}
-:is(#fullscreen,#next) svg{height:9.2cqh;width:9.2cqh}
-:is(#fullscreen,#next){gap:0}
+:is(#fullscreen,#next,#clear) svg{height:9.2cqh;width:9.2cqh}
+:is(#fullscreen,#next,#clear){gap:0}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);container-type:size}
 main{width:min(100cqw,222.222cqh);height:min(100cqh,56.25cqw)}
 /* 휴대폰을 세로로 들어도 방은 항상 가로로 보여 준다. */
@@ -116,6 +116,6 @@ main.roomy{width:100cqh;height:100cqw}
 dialog:has(button:nth-child(12)){width:min(92dvh,680px)}
 }
 </style><main><div id="viewport"><div id="world"><div class="wing left" aria-hidden="true"></div><div class="wing right" aria-hidden="true"></div><div id="stage"><div id="room"></div><div id="objects"></div></div></div></div>
-<div id="hud"><header><button id="heading" aria-label="레벨 선택"><span id="name"></span><small id="progress"></small><i id="meter"></i></button><div id="orders"></div><section><div id="status"></div><div id="slots" aria-label="임시 보관함"></div></section><div id="corner"><button id="fullscreen" aria-pressed="false"><svg></svg><span>전체화면</span></button><button id="next" aria-label="다음 방으로"><svg></svg><span>다음 방</span></button></div></header><nav aria-label="정리 도구"><button id="zoom"><svg></svg><span>확대</span></button><button id="hint"><svg></svg>힌트</button><button id="undo"><svg></svg>한 수 전</button><button id="reset"><svg></svg>재시작</button></nav></div>
+<div id="hud"><header><button id="heading" aria-label="레벨 선택"><span id="name"></span><small id="progress"></small><i id="meter"></i></button><div id="orders"></div><section><div id="status"></div><div id="slots" aria-label="임시 보관함"></div></section><div id="corner"><button id="fullscreen" aria-pressed="false"><svg></svg><span>전체화면</span></button><button id="next" aria-label="다음 방으로"><svg></svg><span>다음 방</span></button><button id="clear" aria-pressed="false"><svg></svg><span>전체 비우기</span></button></div></header><nav aria-label="정리 도구"><button id="zoom"><svg></svg><span>확대</span></button><button id="hint"><svg></svg>힌트</button><button id="undo"><svg></svg>한 수 전</button><button id="reset"><svg></svg>재시작</button></nav></div>
 <div id="msg" role="status"></div><dialog><h2></h2><p></p><div></div></dialog></main><script src="silhouettes.js"></script><script src="items2.js"></script><script src="scenes.js"></script><script src="studio.js"></script></html>
 

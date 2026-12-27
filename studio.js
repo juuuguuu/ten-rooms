@@ -1,16 +1,23 @@
 const $=id=>document.getElementById(id)
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
-const names=['인형','컵','책','과일','기타','모자','바지','쿠션','가방','공','상의','신발','카메라','물감','물병','자동차',"열쇠","선글라스","우산","알람시계","드라이어","양말","목도리","핸드백","치마","글러브","옷걸이","손거울","빗","립스틱","향수","스탠드","노트북","게임패드","헤드폰","휴대폰","수건","선인장","바구니","담요","휴지","종이비행기","연필꽂이","가위","스테이플러","이젤","로봇","오리","로켓","큐브","기차","쌍안경","지구본","라디오","레코드","탬버린","수박","감자칩","쿠키","음료캔","주전자","지도","소라","손전등","물뿌리개","나무상자"]
-const sheets=[["props",[0,314,627,940,1254],[0,320,607,944,1254]],["extras",[0,314,627,940,1254],[0,325,627,935,1254]],["household",[0,259,503,748,991,1254],[0,289,528,759,999,1254]],["hobbies",[0,267,495,749,994,1254],[0,273,519,771,1007,1254]]]
+const names=['인형','컵','책','과일','기타','모자','바지','쿠션','가방','공','상의','신발','카메라','물감','물병','자동차',"열쇠","선글라스","우산","알람시계","드라이어","양말","목도리","핸드백","치마","글러브","옷걸이","손거울","빗","립스틱","향수","스탠드","노트북","게임패드","헤드폰","휴대폰","수건","선인장","바구니","담요","휴지","종이비행기","연필꽂이","가위","스테이플러","이젤","로봇","오리","로켓","큐브","기차","쌍안경","지구본","라디오","레코드","탬버린","수박","감자칩","쿠키","음료캔","주전자","지도","소라","손전등","물뿌리개","나무상자",...homeNames]
+const sheets=[["props",[0,314,627,940,1254],[0,320,607,944,1254]],["extras",[0,314,627,940,1254],[0,325,627,935,1254]],["household",[0,259,503,748,991,1254],[0,289,528,759,999,1254]],["hobbies",[0,267,495,749,994,1254],[0,273,519,771,1007,1254]],["home",[0,275,512,740,976,1254],[0,273,510,745,989,1254]]]
 function sprite(k,v){
   const id=k<16?k*2+v:k+16
-  const sheet=id<16?0:id<32?1:id<57?2:3
+  const sheet=id<16?0:id<32?1:id<57?2:id<82?3:4
   const [file,xs,ys]=sheets[sheet]
-  const cell=id-[0,16,32,57][sheet],cols=xs.length-1,x=cell%cols,y=Math.floor(cell/cols)
+  const cell=id-[0,16,32,57,82][sheet],cols=xs.length-1,x=cell%cols,y=Math.floor(cell/cols)
   return {id,file,x:xs[x],y:ys[y],w:xs[x+1]-xs[x],h:ys[y+1]-ys[y]}
 }
-function art(k,v){
-  const a=sprite(k,v)
+// 새 방의 물건은 칸이 아니라 그림의 실제 테두리로 크기를 잰다.
+function box(it){
+  const a=sprite(it.k,it.variant)
+  if(!it.fit)return a
+  const [x,y,w,h]=tight[a.id]
+  return {id:a.id,file:a.file,x,y,w,h}
+}
+function art(k,v,fit){
+  const a=box({k,variant:v,fit})
   return `<svg viewBox="${a.x} ${a.y} ${a.w} ${a.h}" preserveAspectRatio="none" overflow="hidden"><image width="1254" height="1254" href="${a.file}.webp" pointer-events="none"/><path d="${silhouettes[a.id]}" fill="transparent"/></svg>`
 }
 // 배경 시트, 칸, 목표, 목표별 수량, 물건을 받치는 면 중심점 (836 × 470).
@@ -20,12 +27,12 @@ const rooms=[
 ['레이싱 방',4,0,[15,9,46,50,25,8,33,15,49,11,21],[5,4,5,4,5,4,6,6,5,4,5],[[157,208],[91,271],[662,211],[748,257],[273,276],[386,267],[509,276],[220,335],[335,342],[465,314],[549,377],[103,413],[308,404],[428,413],[714,440]]],
 ['벚꽃 방',3,1,[1,58,47,23,3,37,60,1,36,22,40,7],[5,4,5,4,5,6,4,6,5,5,4,6],[[177,280],[91,333],[211,342],[632,261],[710,300],[652,357],[767,395],[302,246],[399,237],[498,279],[340,314],[454,355],[320,414],[532,406]], [204,389]],
 ['화가의 방',4,1,[13,43,42,12,41,2,45,13,44,31,32,10,27],[4,7,6,6,5,4,4,5,6,6,5,4,4],[[315,206],[406,200],[496,211],[697,181],[771,254],[211,287],[272,360],[403,317],[512,368],[635,311],[701,392],[335,413],[108,400],[553,425],[414,380]]],
-['숲속 오두막',3,3,[37,64,8,61,18,51,63,3,38,37,12,14,22,65],[5,4,7,7,6,5,5,4,7,6,6,5,5,4],[[189,148],[293,144],[410,146],[628,216],[726,238],[682,281],[531,283],[367,297],[197,303],[121,388],[258,381],[398,372],[487,417],[574,362],[353,416]]],
+0,
 ['공주님의 방',4,2,[27,30,23,24,0,28,29,10,23,26,7,20,6,21,38],[6,5,4,4,7,6,6,5,5,4,7,6,6,5,4],[[128,226],[179,226],[693,169],[759,196],[691,261],[408,275],[480,284],[308,240],[566,248],[307,328],[598,335],[146,382],[286,408],[431,419],[533,395],[715,403]], [478,334]],
 ['음악의 방',4,3,[4,34,54,53,1,55,32,57,35,34,12,59,10,6,8,2],[7,6,5,5,4,7,7,6,5,7,4,7,7,6,5,5],[[93,241],[389,141],[461,143],[661,216],[757,236],[707,286],[238,247],[343,281],[449,251],[555,300],[183,324],[294,351],[433,379],[550,407],[123,413],[320,416],[646,415]], [707,333]],
-['별빛 다락',3,2,[48,52,51,41,46,14,33,31,48,49,2,39,57,63,16,11,35],[4,7,7,6,7,4,7,7,5,6,5,4,4,7,6,6,5],[[196,193],[282,195],[394,195],[517,273],[615,293],[289,293],[390,319],[142,366],[245,357],[353,389],[462,369],[547,411],[627,356],[706,400],[213,423],[407,425],[535,324]]],
-['비밀 아지트',2,3,[16,15,0,49,50,61,47,33,8,15,9,13,18,16,65,58,7,2,14],[5,4,7,7,6,5,5,4,7,5,6,5,5,6,7,7,6,5,5],[[122,142],[192,140],[644,140],[709,141],[342,164],[417,166],[493,163],[254,253],[388,261],[537,244],[125,290],[663,259],[195,334],[318,338],[465,351],[583,329],[704,352],[81,402],[242,416],[407,420],[553,409],[734,420]], [362,209]]
+['별빛 다락',3,2,[48,52,51,41,46,14,33,31,48,49,2,39,57,63,16,11,35],[4,7,7,6,7,4,7,7,5,6,5,4,4,7,6,6,5],[[196,193],[282,195],[394,195],[517,273],[615,293],[289,293],[390,319],[142,366],[245,357],[353,389],[462,369],[547,411],[627,356],[706,400],[213,423],[407,425],[535,324]]]
 ]
+for(const n in scenes){const r=scenes[n];rooms[n-1]=[r.name,0,0,r.cats,r.need]}
 const sizes=[84,55,86,54,137,82,94,99,90,68,91,79,66,75,62,69,51,59,96,64,74,61,74,75,78,66,81,62,61,46,53,85,94,65,77,56,75,64,78,88,60,54,66,53,55,85,72,51,73,56,73,64,78,70,66,71,55,60,60,54,71,71,50,60,77,83]
 // 좌표는 원본 배경의 836 × 470 기준. 배치 기준은 그림 아래의 실제 접점이다.
 // 첫 방의 좌우 협탁, 침대, 벤치는 남는 폭과 깊이가 달라 자리를 개별 지정한다.
@@ -43,9 +50,8 @@ const bedroomSeats=[
   [463,237,78,2],[581,176,34,1]
 ]
 function contactPose(it,seat){
-  let {k,variant}=it
   let [x,base,w,angle,ratio=1]=seat
-  const a=sprite(k,variant),alpha=masks[a.id]
+  const a=box(it),alpha=masks[a.id]
   const theta=angle*Math.PI/180,sn=Math.sin(theta),cs=Math.cos(theta)
   const h=w*ratio
   let bottom=-Infinity,low=[]
@@ -150,7 +156,18 @@ function ground(n,list){
   })
 }
 
+// 6번과 10번부터의 방(scenes.js)은 1760 × 1080 좌표에 미리 검증한 자리를 그대로 쓴다. 가운데 1280 × 720이 기본 화면이다.
+// [분류, 그림, 가로 위치, 닿는 선, 폭, 회전]
+function sceneItems(list){
+  return stack(list.map(([k,variant,x,base,w,angle])=>{
+    const it={k,variant,fit:true}
+    const a=box(it)
+    contactPose(it,[x,base,w,angle,a.h/a.w])
+    return it
+  }))
+}
 function layout(n){
+if(scenes[n])return sceneItems(scenes[n].items)
 const [title,sheet,cell,cats,need,anchors,edge]=rooms[n-1]
 let seed=n*719
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -237,16 +254,17 @@ const masks=silhouettes.map(path=>{
   return spans
 })
 function footprint(it){
-  const a=sprite(it.k,it.variant),alpha=masks[a.id],out=[]
+  const a=box(it),cell=sprite(it.k,it.variant),alpha=masks[a.id],out=[]
+  const step=it.fit?5:3
   const theta=it.angle*Math.PI/180,cs=Math.cos(theta),sn=Math.sin(theta)
-  const r=it.size*.71
-  for(let j=Math.ceil((it.y-r)/3);j<=(it.y+r)/3;j++){
-    for(let i=Math.ceil((it.x-r)/3);i<=(it.x+r)/3;i++){
-      const dx=(i*3-it.x)/it.size,dy=(j*3-it.y)/it.size
+  const r=Math.hypot(it.size,it.h)/2
+  for(let j=Math.ceil((it.y-r)/step);j<=(it.y+r)/step;j++){
+    for(let i=Math.ceil((it.x-r)/step);i<=(it.x+r)/step;i++){
+      const dx=(i*step-it.x)/it.size,dy=(j*step-it.y)/it.size
       const u=dx*cs+dy*sn+.5,v=(dy*cs-dx*sn)*it.size/it.h+.5
       if(u<0||v<0||u>=1||v>=1)continue
       const px=a.x+a.w*u
-      if(alpha.get(a.y+8*Math.floor(a.h*v/8))?.some(([l,h])=>px>=l&&px<h))out.push(i+512*j)
+      if(alpha.get(cell.y+8*Math.floor((a.y+a.h*v-cell.y)/8))?.some(([l,h])=>px>=l&&px<h))out.push(i+4096*j)
     }
   }
   return out
@@ -297,19 +315,32 @@ const width=w
 const core=Math.min(width,roomWidth)
 world.style.setProperty('--core',core/width*100+'%')
 world.style.setProperty('--flank',(1-core/width)*50+'%')
-viewport.parentElement.style.setProperty('--edge',(w-core)/2+'px')
+viewport.parentElement.style.setProperty('--edge',scenes[level]?'0px':(w-core)/2+'px')
 world.style.width=width*zoom+'px'
 world.style.height=height+'px'
 const offset=Math.max(0,(h-height)/2)
 world.style.top=offset+'px'
 viewport.style.setProperty('--pan-end',zoom>1?'66px':'0')
+placeStage(w)
 viewport.scrollLeft=x*width*zoom-px
 viewport.scrollTop=y*height+offset-py
 $('zoom').classList.toggle('full',zoom>1)
 $('zoom').querySelector('span').textContent=zoom>1?'전체':'확대'
 }
+// 새 방: 기본 화면 1280 × 720이 항상 다 보이고, 남는 방향으로는 배경의 여백이 더 드러난다.
+function placeStage(w){
+const st=$('stage').style
+if(!scenes[level]){st.cssText='';return}
+const H=viewport.parentElement.clientHeight
+const s=Math.max(Math.min(w/1280,H/720),w/1760,H/1080)
+st.cssText=`inset:auto;width:${1760*s*zoom}px;height:${1080*s*zoom}px;left:${(w/2-880*s)*zoom}px;top:${(H/2-540*s-viewport.offsetTop)*zoom}px`
+}
 function focusItem(i){
 const a=items[i]
+if(scenes[level]){
+ if(zoom>1){const st=$('stage');frame(zoom,(st.offsetLeft+a.x/1760*st.offsetWidth)/world.offsetWidth,(st.offsetTop+a.y/1080*st.offsetHeight)/world.offsetHeight)}
+ return
+}
 if(zoom>1||a.x>745)frame(Math.max(zoom,a.x>745?1.3:1),.5+(a.x/836-.5)*$('stage').offsetWidth/world.offsetWidth,a.y/470)
 }
 // 원화 끝의 걸레받이와 몰딩 높이. x=0은 기존 방과 이어지는 면이다.
@@ -486,7 +517,8 @@ function finishEdge(n,right,id){
 function roomView(n){
 $('name').textContent=rooms[n-1][0]
 $('room').style.backgroundImage='url(backgrounds/'+n+'.webp)'
-document.querySelectorAll('.wing').forEach((el,i)=>el.innerHTML=wallSide(n,i))
+viewport.parentElement.classList.toggle('roomy',!!scenes[n])
+document.querySelectorAll('.wing').forEach((el,i)=>el.innerHTML=scenes[n]?'':wallSide(n,i))
 frame(1)
 }
 $('zoom').onclick=()=>{if(!busy)frame(zoom===1?1.55:1)}
@@ -550,7 +582,7 @@ try{if(!testing)localStorage.setItem('sunnyRooms1',JSON.stringify(saved))}catch{
 }
 function remember(){
   if(testing)return
-  const key='sunnyRooms-v2-'+level
+  const key=(!scenes[level]?'sunnyRooms-v2-':'sunnyRooms-v3-')+level
   try{
     if(state.done.length===items.length||!state.done.length)localStorage.removeItem(key)
     else if(state.stored.length<5)localStorage.setItem(key,JSON.stringify(state.done))
@@ -576,7 +608,7 @@ level=n;history=[];busy=false
 resetRules(n)
 items=layout(n);roomView(n);saveProgress(n);if(preview)frame(1)
 if(resume&&!testing){
-  try{restore(JSON.parse(localStorage.getItem('sunnyRooms-v2-'+level)))}catch{}
+  try{restore(JSON.parse(localStorage.getItem((!scenes[level]?'sunnyRooms-v2-':'sunnyRooms-v3-')+level)))}catch{}
 }else if(!resume)remember()
 draw();if(!preview)say(state.done.length?'이어서 정리해요 · '+state.done.length+'개 완료':n===1?'위쪽 그림과 같은 물건을 눌러 보세요':zoom>1?'드래그해서 양쪽을 살펴보세요 · 전체 보기로 방 한눈에 보기':'다른 종류는 다섯 칸에 잠시 보관해요')
 }
@@ -585,15 +617,16 @@ function draw(){
 $('progress').textContent='LEVEL '+level+'　'+state.done.length+' / '+items.length
 $('meter').style.setProperty('--done',100*state.done.length/items.length+'%')
 $('objects').replaceChildren()
+const [px,py]=scenes[level]?[17.6,10.8]:[8.36,4.70]
 items.forEach(({x,y,k,size,h,angle,variant,shadeX,base,spread},i)=>{
 if(state.done.includes(i))return
 let shadow=document.createElement('i')
 shadow.id='shade'+i
-shadow.style.cssText=`position:absolute;left:${(shadeX-spread*.64)/8.36}%;top:${(base-size*.086)/4.70}%;width:${spread*1.28/8.36}%;height:${size*.142/4.70}%;background:radial-gradient(ellipse,#44211870 0%,#56291537 43%,transparent 72%);pointer-events:none`
+shadow.style.cssText=`position:absolute;left:${(shadeX-spread*.64)/px}%;top:${(base-size*.086)/py}%;width:${spread*1.28/px}%;height:${size*.142/py}%;background:radial-gradient(ellipse,#44211870 0%,#56291537 43%,transparent 72%);pointer-events:none`
 $('objects').append(shadow)
 let b=document.createElement('button');b.className='thing';b.id='obj'+i;b.ariaLabel=names[k]
-b.style.cssText=`left:${(x-size/2)/8.36}%;top:${(y-h/2)/4.70}%;width:${size/8.36}%;height:${h/4.70}%;transform:rotate(${angle}deg)`
-b.innerHTML=art(k,variant);b.onclick=()=>pick(i);$('objects').append(b)})
+b.style.cssText=`left:${(x-size/2)/px}%;top:${(y-h/2)/py}%;width:${size/px}%;height:${h/py}%;transform:rotate(${angle}deg)`
+b.innerHTML=art(k,variant,items[i].fit);b.onclick=()=>pick(i);$('objects').append(b)})
 $('orders').innerHTML=state.orders.map((k,s)=>k==null?'<div class="complete">정리 완료 ✓</div>':'<div>'+art(k,0)+'<span class="'+(names[k].length>=5?'long':'')+'">'+names[k]+'<strong>'+state.counts[s]+' / '+state.need[s]+'</strong></span></div>').join('')
 $('slots').innerHTML=times(5,i=>'<div>'+(state.stored[i]!=null?art(items[state.stored[i]].k,items[state.stored[i]].variant):'')+'</div>')
 const next=state.queue.find(g=>!state.orders.includes(g.k))
@@ -638,7 +671,7 @@ const prev=state.orders.slice(),wait=state.stored.length
 applyPick(i);remember()
 draw();busy=false
 if(state.stored.length===5)open('보관함이 찼어요','한 수를 되돌려 다른 순서로 정리해 보세요.',[['한 수 전',undo],['다시 시작',()=>start(level,false)]])
-else if(state.done.length===items.length){say('정리 완료!');saveProgress(level,true);frame(1);busy=true;setTimeout(()=>{busy=false;open(level===10?'열 번째 방 완료!':'깨끗해졌어요!',items.length+'개를 모두 정리했어요.',[[level===10?'처음부터':'다음 레벨',()=>start(level%10+1)]])},750)}
+else if(state.done.length===items.length){say('정리 완료!');saveProgress(level,true);frame(1);busy=true;setTimeout(()=>{busy=false;open(level===rooms.length?'마지막 방까지 완료!':'깨끗해졌어요!',items.length+'개를 모두 정리했어요.',[[level===rooms.length?'처음부터':'다음 방',()=>start(level%rooms.length+1)]])},750)}
 else if(state.stored.length===4)say('보관함이 한 칸 남았어요')
 else if(wait>state.stored.length)say('보관함에서 '+(wait-state.stored.length)+'개를 옮겼어요')
 if(!state.stored.length||s>=0)prev.forEach((v,j)=>{if(v!==state.orders[j])$('orders').children[j].animate([{scale:.9},{scale:1.06},{scale:1}],{duration:300})})

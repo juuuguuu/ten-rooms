@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>열 개의 방 · 정리 퍼즐</title>
-<meta name="claude:search" content="가로로 넓은 방 열 개를 치우는 정리 퍼즐 게임. 위쪽 상자와 같은 종류의 물건을 눌러 담고, 다른 물건은 보관함 다섯 칸에 잠시 둔다. 따뜻한 그림책 느낌의 침실, 바다, 레이싱, 벚꽃 방 등이 나온다. A tidy-up sorting puzzle game with ten cozy rooms.">
+<meta name="claude:search" content="가로로 넓은 방 열한 개를 치우는 정리 퍼즐 게임. 위쪽 상자와 같은 종류의 물건을 눌러 담고, 다른 물건은 보관함 다섯 칸에 잠시 둔다. 따뜻한 그림책 느낌의 침실, 바다, 레이싱, 아메리칸 방 등이 나온다. A tidy-up sorting puzzle game with eleven cozy rooms.">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="열 개의 방"><meta name="theme-color" content="#463040">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -99,9 +99,23 @@ dialog:has(button:nth-child(10)){padding:8px 12px}
 dialog:has(button:nth-child(10)) p{margin:4px 0 6px}
 dialog:has(button:nth-child(10)) div{gap:5px}
 }
+/* 위쪽 바와 도구 크기는 언제나 16:9 이상으로 넓은 상자를 기준으로 잡는다. */
+#hud{position:absolute;inset:0;container-type:size;pointer-events:none}
+#hud header{pointer-events:auto}
+main.roomy{width:100%;height:100%}
+main.roomy #hud{height:min(100%,56.25cqw)}
+main.roomy #viewport{top:calc(min(100cqh,56.25cqw)*.14)}
+dialog:has(button:nth-child(12)){width:min(94vw,136cqh)}
+dialog:has(button:nth-child(12)) div{grid-template-columns:repeat(4,1fr)}
 #corner{display:flex;gap:1.2cqh}
 #corner span{white-space:nowrap}
+@media(max-width:960px){dialog:has(button:nth-child(12)){width:min(94vw,680px)}}
+@media(max-height:420px),(orientation:portrait) and (pointer:coarse) and (max-width:420px){dialog:has(button:nth-child(12)) button{font-size:13px;padding:4px 6px;min-height:42px}}
+@media(orientation:portrait) and (pointer:coarse){
+main.roomy{width:100cqh;height:100cqw}
+dialog:has(button:nth-child(12)){width:min(92dvh,680px)}
+}
 </style><main><div id="viewport"><div id="world"><div class="wing left" aria-hidden="true"></div><div class="wing right" aria-hidden="true"></div><div id="stage"><div id="room"></div><div id="objects"></div></div></div></div>
-<header><button id="heading" aria-label="레벨 선택"><span id="name"></span><small id="progress"></small><i id="meter"></i></button><div id="orders"></div><section><div id="status"></div><div id="slots" aria-label="임시 보관함"></div></section><div id="corner"><button id="fullscreen" aria-pressed="false"><svg></svg><span>전체화면</span></button><button id="next" aria-label="다음 방으로"><svg></svg><span>다음 방</span></button></div></header><nav aria-label="정리 도구"><button id="zoom"><svg></svg><span>확대</span></button><button id="hint"><svg></svg>힌트</button><button id="undo"><svg></svg>한 수 전</button><button id="reset"><svg></svg>재시작</button></nav>
-<div id="msg" role="status"></div><dialog><h2></h2><p></p><div></div></dialog></main><script src="silhouettes.js"></script><script src="studio.js"></script></html>
+<div id="hud"><header><button id="heading" aria-label="레벨 선택"><span id="name"></span><small id="progress"></small><i id="meter"></i></button><div id="orders"></div><section><div id="status"></div><div id="slots" aria-label="임시 보관함"></div></section><div id="corner"><button id="fullscreen" aria-pressed="false"><svg></svg><span>전체화면</span></button><button id="next" aria-label="다음 방으로"><svg></svg><span>다음 방</span></button></div></header><nav aria-label="정리 도구"><button id="zoom"><svg></svg><span>확대</span></button><button id="hint"><svg></svg>힌트</button><button id="undo"><svg></svg>한 수 전</button><button id="reset"><svg></svg>재시작</button></nav></div>
+<div id="msg" role="status"></div><dialog><h2></h2><p></p><div></div></dialog></main><script src="silhouettes.js"></script><script src="items2.js"></script><script src="scenes.js"></script><script src="studio.js"></script></html>
 

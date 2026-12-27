@@ -1,12 +1,12 @@
 const $=id=>document.getElementById(id)
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const names=['인형','컵','책','과일','기타','모자','바지','쿠션','가방','공','상의','신발','카메라','물감','물병','자동차',"열쇠","선글라스","우산","알람시계","드라이어","양말","목도리","핸드백","치마","글러브","옷걸이","손거울","빗","립스틱","향수","스탠드","노트북","게임패드","헤드폰","휴대폰","수건","선인장","바구니","담요","휴지","종이비행기","연필꽂이","가위","스테이플러","이젤","로봇","오리","로켓","큐브","기차","쌍안경","지구본","라디오","레코드","탬버린","수박","감자칩","쿠키","음료캔","주전자","지도","소라","손전등","물뿌리개","나무상자",...homeNames]
-const sheets=[["props",[0,314,627,940,1254],[0,320,607,944,1254]],["extras",[0,314,627,940,1254],[0,325,627,935,1254]],["household",[0,259,503,748,991,1254],[0,289,528,759,999,1254]],["hobbies",[0,267,495,749,994,1254],[0,273,519,771,1007,1254]],["home",[0,275,512,740,976,1254],[0,273,510,745,989,1254]]]
+const sheets=[["props",[0,314,627,940,1254],[0,320,607,944,1254]],["extras",[0,314,627,940,1254],[0,325,627,935,1254]],["household",[0,259,503,748,991,1254],[0,289,528,759,999,1254]],["hobbies",[0,267,495,749,994,1254],[0,273,519,771,1007,1254]],["home",[0,275,512,740,976,1254],[0,273,510,745,989,1254]],...[1,2,3,4].map(i=>["soft"+i,[0,313,627,940,1254],[0,313,627,940,1254]])]
 function sprite(k,v){
   const id=k<16?k*2+v:k+16
-  const sheet=id<16?0:id<32?1:id<57?2:id<82?3:4
+  const sheet=id<16?0:id<32?1:id<57?2:id<82?3:id<107?4:5+(id-107>>4)
   const [file,xs,ys]=sheets[sheet]
-  const cell=id-[0,16,32,57,82][sheet],cols=xs.length-1,x=cell%cols,y=Math.floor(cell/cols)
+  const cell=id-[0,16,32,57,82,107,123,139,155][sheet],cols=xs.length-1,x=cell%cols,y=Math.floor(cell/cols)
   return {id,file,x:xs[x],y:ys[y],w:xs[x+1]-xs[x],h:ys[y+1]-ys[y]}
 }
 // 새 방의 물건은 칸이 아니라 그림의 실제 테두리로 크기를 잰다.
@@ -582,7 +582,7 @@ try{if(!testing)localStorage.setItem('sunnyRooms1',JSON.stringify(saved))}catch{
 }
 function remember(){
   if(testing)return
-  const key=(!scenes[level]?'sunnyRooms-v2-':'sunnyRooms-v3-')+level
+  const key=(!scenes[level]?'sunnyRooms-v2-':level>10?'sunnyRooms-v4-':'sunnyRooms-v3-')+level
   try{
     if(state.done.length===items.length||!state.done.length)localStorage.removeItem(key)
     else if(state.stored.length<5)localStorage.setItem(key,JSON.stringify(state.done))
@@ -608,7 +608,7 @@ level=n;history=[];busy=false
 resetRules(n)
 items=layout(n);roomView(n);saveProgress(n);if(preview)frame(1)
 if(resume&&!testing){
-  try{restore(JSON.parse(localStorage.getItem((!scenes[level]?'sunnyRooms-v2-':'sunnyRooms-v3-')+level)))}catch{}
+  try{restore(JSON.parse(localStorage.getItem((!scenes[level]?'sunnyRooms-v2-':level>10?'sunnyRooms-v4-':'sunnyRooms-v3-')+level)))}catch{}
 }else if(!resume)remember()
 draw();if(!preview)say(state.done.length?'이어서 정리해요 · '+state.done.length+'개 완료':n===1?'위쪽 그림과 같은 물건을 눌러 보세요':zoom>1?'드래그해서 양쪽을 살펴보세요 · 전체 보기로 방 한눈에 보기':'다른 종류는 다섯 칸에 잠시 보관해요')
 }
